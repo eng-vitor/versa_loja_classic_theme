@@ -1,0 +1,305 @@
+#header .header-banner{
+    background-color: #2c3e50;
+}
+#header .header-banner p{
+    font-family: Manrope, sans-serif;
+    text-align: center;
+    height: 30px;
+    line-height: normal;
+    color: #ecf0f1;
+}
+#header .social-media{
+  margin-top: 10px;
+  display: flex;
+}
+.social-media p a{
+    width: 50px;
+    height: 50px;
+    padding: 10px 2px;
+}
+.social-media p a span{
+    color: #fff; 
+}
+.social-media p a:hover{
+    background: #f6f6f6;
+    border-color: #f6f6f6; 
+}
+.social-media p a:hover span{
+    color: #fff; 
+}
+#header{
+    box-shadow: none;
+}
+#header .header-nav .blockcart{
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    background:#222f3e;
+    color: #fff; 
+}
+#header .header-nav .cart-preview .shopping-cart{
+    color: #fff; 
+}
+#search_widget{
+  min-width: 290px;
+  border-radius: 3rem;
+  border: 2px solid #8395a7;
+}
+#search_widget form i{
+    color: #576574;
+    padding: 12px;
+}
+/* ── MEGA MENU NAV ───────────────────────────────────────── */
+.main-nav {
+  background: #c8d6e5;
+  border-bottom: 1px solid var(--c-border);
+  
+}
+
+.main-nav__inner {
+  width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  color: #576574;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item__link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  height: 44px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #576574;
+  white-space: nowrap;
+  transition: color 0.15s;
+  cursor: pointer;
+  user-select: none;
+}
+#header a{
+  color: #576574;
+}
+#header a:hover, .nav-item__link:hover  {
+  color: #222f3e;
+}
+.nav-item__link svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s var(--ease-snap);
+  flex-shrink: 0;
+}
+
+.nav-item.active > .nav-item__link svg {
+  transform: rotate(180deg);
+}
+
+/* Active underline */
+.nav-item__link::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transition: transform 0.2s var(--ease-snap);
+}
+
+.nav-item.active > .nav-item__link::after,
+.nav-item:hover > .nav-item__link::after {
+  transform: scaleX(1);
+}
+
+/* ── MEGA DROPDOWN ───────────────────────────────────────── */
+.mega-menu {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  width: min(1200px, 95vw);
+  background: #fff;
+  border: 1px solid var(--c-border);
+  border-top: 2px solid var(--c-accent);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s var(--ease-soft), transform 0.2s var(--ease-soft);
+  z-index: 800;
+}
+
+.nav-item:hover .mega-menu,
+.nav-item.active .mega-menu {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Esportes specific mega — positions from nav item */
+.nav-item:first-child .mega-menu {
+  left: 0;
+  transform: translateX(0) translateY(-8px);
+}
+
+.nav-item:first-child:hover .mega-menu,
+.nav-item:first-child.active .mega-menu {
+  transform: translateX(0) translateY(0);
+}
+
+.mega-menu__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) 280px;
+  gap: 0;
+  padding: 28px 32px;
+}
+
+.mega-col {
+  padding: 0 20px 0 0;
+  border-right: 1px solid var(--c-border);
+  margin-right: 0;
+}
+
+.mega-col:last-child {
+  border-right: none;
+  padding-left: 24px;
+}
+
+.mega-col__title {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-border);
+}
+
+.mega-col__list { display: flex; flex-direction: column; gap: 2px; }
+
+.mega-col__list a {
+  display: flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  color: var(--c-muted);
+  transition: color 0.12s, background 0.12s, padding-left 0.15s;
+}
+
+.mega-col__list a:hover {
+  color: var(--c-text);
+  background: var(--c-surface-2);
+  padding-left: 12px;
+}
+
+/* Promo banner inside mega */
+.mega-promo {
+  position: relative;
+  background: linear-gradient(145deg, #1a0008, #2d000f);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+  min-height: 260px;
+  border: 1px solid rgba(232, 0, 61, 0.3);
+}
+
+.mega-promo__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(232,0,61,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(255,107,53,0.15) 0%, transparent 50%);
+}
+
+.mega-promo__icon {
+  font-size: 72px;
+  line-height: 1;
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  opacity: 0.4;
+  filter: grayscale(0.3);
+}
+
+.mega-promo__badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--c-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+  width: fit-content;
+  animation: pulse-badge 2s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,0,61,0.4); }
+  50% { box-shadow: 0 0 0 6px rgba(232,0,61,0); }
+}
+
+.mega-promo__title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  color: var(--c-text);
+  margin-bottom: 4px;
+}
+
+.mega-promo__sub {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--c-gold);
+  margin-bottom: 14px;
+}
+
+.mega-promo__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--c-text);
+  color: var(--c-bg);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  width: fit-content;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.mega-promo__cta:hover {
+  background: var(--c-gold);
+  transform: translateY(-1px);
+}

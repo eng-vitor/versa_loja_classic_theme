@@ -73,7 +73,7 @@
           {/block}
         </div>
       </div>
-
+        
       <div class="product-description">
         {block name='product_name'}
           {if $page.page_name == 'index'}
@@ -82,7 +82,7 @@
             <h2 class="h3 product-title"><a href="{$product.url}" content="{$product.url}">{$product.name|truncate:30:'...'}</a></h2>
           {/if}
         {/block}
-
+        <a href="{$product.url}" class="thumbnail product-thumbnail">
         {block name='product_price_and_shipping'}
           {if $product.show_price}
             <div class="product-price-and-shipping">
@@ -114,7 +114,7 @@
             </div>
           {/if}
         {/block}
-
+        </a>
         {block name='product_reviews'}
           {hook h='displayProductListReviews' product=$product}
         {/block}
